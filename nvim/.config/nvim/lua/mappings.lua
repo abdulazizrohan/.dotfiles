@@ -1,18 +1,8 @@
 require "nvchad.mappings"
 
--- add yours here
-
 local map = vim.keymap.set
 
--- map("n", ";", ":", { desc = "CMD enter command mode" })
--- map("i", "jk", "<ESC>")
-
--- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
-
--- live-server.nvim
-map("n", "<leader>ls", "<Plug>(live-server-start)")
-map("n", "<leader>lx", "<Plug>(live-server-stop)")
-map("n", "<leader>lt", "<Plug>(live-server-toggle)")
+-- add yours here
 
 -- spellchecking
 map("n", "<leader>cs", function()
@@ -25,9 +15,6 @@ map({ "n", "i" }, "<A-t>c", "<cmd>tabnew<cr>", { desc = "Create new tab" })
 map({ "n", "i" }, "<A-t>n", "<cmd>tabnext<cr>", { desc = "Go to next tab" })
 map({ "n", "i" }, "<A-t>p", "<cmd>tabprevious<cr>", { desc = "Go to previous tab" })
 map({ "n", "i" }, "<A-t>x", "<cmd>tabclose<cr>", { desc = "Close current tab" })
-
--- oil.nvim
-vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- telescope
 map("n", "<leader>fn", function()
