@@ -7,9 +7,6 @@ return {
     ---@type render.md.UserConfig
     opts = {
       render_modes = { "n", "c", "t" },
-      completions = {
-        lsp = { enabled = true },
-      },
       code = {
         width = "block",
         min_width = 45,
@@ -23,6 +20,10 @@ return {
       vim.keymap.set("n", "<leader>mrp", function()
         require("render-markdown").preview()
       end, { desc = "Live preview markdown in a split window" })
+
+      require("render-markdown").setup {
+        completions = { lsp = { enabled = true } },
+      }
     end,
   },
 
