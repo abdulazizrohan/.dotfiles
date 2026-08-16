@@ -38,3 +38,6 @@ vim.schedule(function()
 end)
 
 vim.g.lua_snippets_path = vim.fn.stdpath "config" .. "/lua/snippets"
+vim.g.python3_host_prog = "~/.virtualenvs/nvim/bin/python3"
+vim.g.loaded_python3_provider = nil
+vim.cmd "runtime autoload/provider/python3.vim"

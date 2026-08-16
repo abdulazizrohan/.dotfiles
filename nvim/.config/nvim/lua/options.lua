@@ -9,9 +9,18 @@ o.numberwidth = 2
 o.relativenumber = true
 o.colorcolumn = "80"
 
-o.textwidth = 80
-o.wrapmargin = 0
-o.wrap = true
-o.linebreak = true
+-- code folding
+-- o.foldcolumn = "0"
+-- vim.opt.foldmethod = "expr"
+-- vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+-- vim.opt.foldtext = ""
+
+-- o.textwidth = 80
+-- o.wrapmargin = 0
+-- o.wrap = true
+-- o.linebreak = true
 
 o.scrolloff = 8
+
+-- telegram image viewing
+-- o.conceallevel = 2

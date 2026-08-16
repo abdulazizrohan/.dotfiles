@@ -6,7 +6,8 @@ return {
     ---@module 'render-markdown'
     ---@type render.md.UserConfig
     opts = {
-      render_modes = { "n", "c", "t" },
+      -- render_modes = { "n", "c", "t" },
+      render_modes = false,
       code = {
         width = "block",
         min_width = 45,
@@ -17,7 +18,11 @@ return {
       pipe_table = { preset = "round" },
     },
     config = function()
-      vim.keymap.set("n", "<leader>mrp", function()
+      vim.keymap.set("n", "<leader>mdt", function()
+        require("render-markdown").toggle()
+      end, { desc = "Toggle markdown rendering" })
+
+      vim.keymap.set("n", "<leader>mdp", function()
         require("render-markdown").preview()
       end, { desc = "Live preview markdown in a split window" })
 
@@ -25,13 +30,5 @@ return {
         completions = { lsp = { enabled = true } },
       }
     end,
-  },
-
-  {
-    "brianhuster/live-preview.nvim",
-    lazy = false,
-    dependencies = {
-      "nvim-telescope/telescope.nvim",
-    },
   },
 }

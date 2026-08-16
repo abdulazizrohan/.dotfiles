@@ -12,6 +12,10 @@ return {
       "texlab",
       "prettierd",
       "emmet-language-server",
-    }
-  }
+      "pyright",
+      -- "ruff",
+      -- "mypy",
+      "black",
+    },
+  },
 }

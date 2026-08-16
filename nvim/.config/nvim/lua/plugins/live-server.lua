@@ -1,5 +1,6 @@
 return {
-  "barrett-ruth/live-server.nvim",
+  -- "barrett-ruth/live-server.nvim",
+  "https://git.barrettruth.com/barrettruth/live-server.nvim",
   dependencies = "lukahartwig/pnpm.nvim",
   build = "pnpm add -g live-server",
   cmd = { "LiveServerStart", "LiveServerStop" },
