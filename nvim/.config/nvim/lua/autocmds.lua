@@ -11,3 +11,16 @@ require "nvchad.autocmds"
 --     -- require("lint").try_lint "cspell"
 --   end,
 -- })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "tex",
+  callback = function(args)
+    vim.schedule(function()
+      if not vim.api.nvim_buf_is_valid(args.buf) then
+        return
+      end
+      pcall(vim.treesitter.stop, args.buf)
+      vim.bo[args.buf].syntax = "ON"
+    end)
+  end,
+})

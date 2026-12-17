@@ -10,6 +10,13 @@ map("n", "<leader>cs", function()
   print("Spell check: " .. (vim.o.spell and "On" or "Off"))
 end, { desc = "Toggle spell check" })
 
+-- title caps
+map("n", "<leader>cp", "<cmd>s/\\v<(.)(\\w*)/\\u\\1\\L\\2/g<CR>", { desc = "Make title capitalization" })
+-- Visual mode: title-case selected lines
+map("x", "<leader>cp", ":s/\\v<(.)(\\w*)/\\u\\1\\L\\2/g<CR>", {
+  desc = "Make title capitalization (selection)",
+})
+
 -- create and switch tabs
 map({ "n", "i" }, "<A-t>c", "<cmd>tabnew<cr>", { desc = "Create new tab" })
 map({ "n", "i" }, "<A-t>n", "<cmd>tabnext<cr>", { desc = "Go to next tab" })
@@ -26,3 +33,7 @@ end, { desc = "telescope find in neovim config" })
 map("n", "<leader>gm", function()
   require("telescope.builtin").git_commits()
 end, { desc = "telescope git commits" })
+
+-- up and down half pages
+map("n", "<C-d>", "<C-d>zz", { desc = "Go down half page" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Go up half page" })
