@@ -22,6 +22,7 @@ local options = {
     -- Use the "injected" formatter for markdown/quarto
     -- This will find python blocks and use the 'black' config defined above
     quarto = { "injected" },
+    toml = { "tombi" },
   },
 
   format_on_save = {
